@@ -9,9 +9,11 @@ import java.util.Scanner;
 // INHERITANCE: MenuPerpustakaan mewarisi KomponenPerpustakaan, yang mewarisi Perpustakaan.
 public class MenuPerpustakaan extends KomponenPerpustakaan {
 
+    // ENCAPSULATION: alat input dan pengelolaan aplikasi disimpan sebagai field private.
     private final Scanner in;
     private final PengelolaanPeminjaman pengelolaan;
 
+    // MEMORY MANAGEMENT: Scanner dan PengelolaanPeminjaman dialokasikan sebagai objek milik Menu.
     public MenuPerpustakaan() {
         // Memanggil konstruktor kelas induk.
         super();
@@ -19,6 +21,7 @@ public class MenuPerpustakaan extends KomponenPerpustakaan {
         pengelolaan = new PengelolaanPeminjaman();
     }
 
+    // FUNCTION AND PARAMETER: jalankan() tanpa parameter mengontrol alur menu aplikasi.
     public void jalankan() {
         int pilihan;
 
@@ -77,6 +80,7 @@ public class MenuPerpustakaan extends KomponenPerpustakaan {
         System.out.println("10. Keluar");
     }
 
+    // FUNCTION AND PARAMETER: bacaAngka menerima label sebagai parameter dan mengembalikan integer.
     private int bacaAngka(String label) {
         System.out.print(label + ": ");
 
@@ -91,6 +95,7 @@ public class MenuPerpustakaan extends KomponenPerpustakaan {
         return nilai;
     }
 
+    // MEMORY MANAGEMENT: ArrayList hasil pencarian dialokasikan dan referensinya dikembalikan ke pemanggil.
     private void prosesCariBuku() {
         System.out.print("Masukkan kata kunci: ");
         String kataKunci = in.nextLine();
@@ -113,6 +118,7 @@ public class MenuPerpustakaan extends KomponenPerpustakaan {
         }
     }
 
+    // FUNCTION AND PARAMETER: metode proses memanggil pengelolaan dengan parameter yang diambil dari input.
     private void prosesTambahBuku() {
         System.out.print("Judul: ");
         String judul = in.nextLine();

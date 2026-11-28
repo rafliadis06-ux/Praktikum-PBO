@@ -6,6 +6,7 @@ package Projek;
 // INHERITANCE: Buku mewarisi KomponenPerpustakaan, yang mewarisi Perpustakaan.
 public class Buku extends KomponenPerpustakaan {
 
+    // ENCAPSULATION: atribut buku disembunyikan dengan modifier private.
     private final String judul;
     private final String penulis;
     private final String isbn;
@@ -16,14 +17,18 @@ public class Buku extends KomponenPerpustakaan {
     /**
      * Membuat objek buku dengan judul dan stok awal.
      */
+    // FUNCTION AND PARAMETER: overload konstruktor menerima parameter judul dan stok.
     public Buku(String judul, int stok) {
         this(judul, "Tidak diketahui", "-", "Umum", stok);
     }
 
+    // FUNCTION AND PARAMETER: overload konstruktor menerima judul, kategori, dan stok.
     public Buku(String judul, String kategori, int stok) {
         this(judul, "Tidak diketahui", "-", kategori, stok);
     }
 
+    // FUNCTION AND PARAMETER: konstruktor lengkap menerima lima parameter data buku.
+    // MEMORY MANAGEMENT: nilai parameter disalin ke field milik objek Buku di heap.
     public Buku(String judul, String penulis, String isbn, String kategori, int stok) {
         // Memanggil konstruktor kelas induk.
         super();
@@ -38,6 +43,7 @@ public class Buku extends KomponenPerpustakaan {
     /**
      * Mengembalikan judul buku.
      */
+    // ENCAPSULATION: akses judul dilakukan melalui getter.
     public String getJudul() {
         return judul;
     }

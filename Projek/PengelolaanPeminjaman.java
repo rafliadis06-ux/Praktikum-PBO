@@ -9,10 +9,12 @@ import java.util.ArrayList;
 // INHERITANCE: PengelolaanPeminjaman mewarisi KomponenPerpustakaan, yang mewarisi Perpustakaan.
 public class PengelolaanPeminjaman extends KomponenPerpustakaan {
 
+    // ENCAPSULATION: daftar objek disimpan private agar hanya dikelola melalui metode kelas.
     private final ArrayList<Buku> daftarBuku;
     private final ArrayList<Anggota> daftarAnggota;
     private final ArrayList<Peminjaman> daftarPeminjaman;
 
+    // MEMORY MANAGEMENT: ArrayList dialokasikan di heap untuk menyimpan referensi koleksi data.
     public PengelolaanPeminjaman() {
         // Memanggil konstruktor kelas induk.
         super();
@@ -162,6 +164,7 @@ public class PengelolaanPeminjaman extends KomponenPerpustakaan {
         ));
     }
 
+    // FUNCTION AND PARAMETER: metode daftarAnggota menerima satu objek Anggota sebagai parameter.
     public boolean daftarAnggota(Anggota anggota) {
         if (cariAnggota(anggota.getId()) != null) {
             return false;
@@ -183,6 +186,7 @@ public class PengelolaanPeminjaman extends KomponenPerpustakaan {
         return new ArrayList<>(daftarAnggota);
     }
 
+    // MEMORY MANAGEMENT: objek Buku yang diterima disimpan sebagai referensi dalam ArrayList.
     public void tambahBuku(Buku buku) {
         daftarBuku.add(buku);
     }

@@ -9,6 +9,7 @@ import java.time.temporal.ChronoUnit;
 // INHERITANCE: Peminjaman mewarisi KomponenPerpustakaan, yang mewarisi Perpustakaan.
 public class Peminjaman extends KomponenPerpustakaan {
 
+    // ENCAPSULATION: objek referensi dan status peminjaman disembunyikan.
     private final Anggota anggota;
     private final Buku buku;
     private final LocalDate tanggalPinjam;
@@ -16,6 +17,8 @@ public class Peminjaman extends KomponenPerpustakaan {
     private LocalDate tanggalKembali;
     private long denda;
 
+    // FUNCTION AND PARAMETER: konstruktor menerima objek anggota, objek buku, dan tanggal pinjam.
+    // MEMORY MANAGEMENT: transaksi menyimpan referensi objek yang sudah dialokasikan.
     public Peminjaman(Anggota anggota, Buku buku, LocalDate tanggalPinjam) {
         // Memanggil konstruktor kelas induk.
         super();
@@ -25,6 +28,7 @@ public class Peminjaman extends KomponenPerpustakaan {
         this.tanggalJatuhTempo = tanggalPinjam.plusDays(BATAS_PINJAM_HARI);
     }
 
+    // ENCAPSULATION: getter memberikan akses aman terhadap data transaksi.
     public Anggota getAnggota() {
         return anggota;
     }

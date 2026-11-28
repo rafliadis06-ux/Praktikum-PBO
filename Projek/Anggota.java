@@ -6,11 +6,14 @@ package Projek;
 // INHERITANCE: Anggota mewarisi KomponenPerpustakaan, yang mewarisi Perpustakaan.
 public class Anggota extends KomponenPerpustakaan {
 
+    // ENCAPSULATION: seluruh atribut Anggota bersifat private dan dilindungi dari akses langsung.
     private final String id;
     private final String nama;
     private final String nomorTelepon;
     private boolean aktif;
 
+    // FUNCTION AND PARAMETER: konstruktor menerima id, nama, dan nomorTelepon sebagai parameter.
+    // MEMORY MANAGEMENT: this menunjuk ke objek Anggota yang dialokasikan di heap.
     public Anggota(String id, String nama, String nomorTelepon) {
         // Memanggil konstruktor kelas induk.
         super();
@@ -20,6 +23,7 @@ public class Anggota extends KomponenPerpustakaan {
         this.aktif = true;
     }
 
+    // ENCAPSULATION: getter untuk mengakses data anggota secara terkontrol.
     public String getId() {
         return id;
     }
