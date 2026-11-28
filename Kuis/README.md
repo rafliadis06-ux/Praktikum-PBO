@@ -1,0 +1,1 @@
+ Buku.java membuat objek buku menggunakan atribut, konstruktor, dan method untuk menampilkan informasinya. Mahasiswa.java mengelola data serta nilai mahasiswa dengan enkapsulasi, validasi nilai, perhitungan nilai akhir, dan penentuan status kelulusan.
