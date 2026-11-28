@@ -1,0 +1,1 @@
+Pada Pertemuan 4, saya mempelajari function dan parameter melalui contoh-contoh yang digabung dalam satu Main.java. Contohnya mencakup function tanpa parameter, function yang menerima parameter dan mengembalikan nilai, konstruktor dengan parameter, serta overload konstruktor untuk membuat objek buku dengan data yang berbeda.
