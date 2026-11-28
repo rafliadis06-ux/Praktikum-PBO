@@ -109,6 +109,7 @@ class Peminjaman extends KomponenPerpustakaan {
     }
 }
 
+
 class PengelolaanPeminjaman extends KomponenPerpustakaan {
     private final ArrayList<Buku> daftarBuku;
     private final ArrayList<Anggota> daftarAnggota;
