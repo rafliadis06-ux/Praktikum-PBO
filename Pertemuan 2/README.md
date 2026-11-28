@@ -1,0 +1,1 @@
+Membuat program Java sederhana untuk menghitung luas segitiga, luas persegi panjang, dan keliling lingkaran. Program menggunakan atribut untuk menyimpan ukuran bangun, konstruktor untuk memberi nilai awal, serta method untuk melakukan perhitungan. Input ukuran diperoleh dari pengguna menggunakan Scanner, kemudian hasil perhitungan ditampilkan ke layar.
