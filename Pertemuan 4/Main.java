@@ -61,6 +61,22 @@ class Anggota extends KomponenPerpustakaan {
     public String getId() {
         return id;
     }
+
+    public String getNama() {
+        return nama;
+    }
+
+    public String getNomorTelepon() {
+        return nomorTelepon;
+    }
+
+    public boolean isAktif() {
+        return aktif;
+    }
+
+    public void setAktif(boolean aktif) {
+        this.aktif = aktif;
+    }
 }
 
 class Buku extends KomponenPerpustakaan {
@@ -91,6 +107,46 @@ class Buku extends KomponenPerpustakaan {
         this.stok = stok;
         this.jumlahDipinjam = 0;
     }
+
+    public String getJudul() {
+        return judul;
+    }
+
+    public String getPenulis() {
+        return penulis;
+    }
+
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public String getKategori() {
+        return kategori;
+    }
+
+    public int getStok() {
+        return stok;
+    }
+
+    public boolean pinjam() {
+        if (stok <= 0) {
+            return false;
+        }
+
+        stok--;
+        jumlahDipinjam++;
+        return true;
+    }
+
+    public boolean kembalikan() {
+        if (jumlahDipinjam <= 0) {
+            return false;
+        }
+
+        stok++;
+        jumlahDipinjam--;
+        return true;
+    }
 }
 
 class Peminjaman extends KomponenPerpustakaan {
@@ -106,6 +162,22 @@ class Peminjaman extends KomponenPerpustakaan {
         this.buku = buku;
         this.tanggalPinjam = tanggalPinjam;
         this.tanggalJatuhTempo = tanggalPinjam.plusDays(BATAS_PINJAM_HARI);
+    }
+
+    public Anggota getAnggota() {
+        return anggota;
+    }
+
+    public Buku getBuku() {
+        return buku;
+    }
+
+    public LocalDate getTanggalPinjam() {
+        return tanggalPinjam;
+    }
+
+    public LocalDate getTanggalJatuhTempo() {
+        return tanggalJatuhTempo;
     }
 }
 
@@ -155,7 +227,35 @@ class MenuPerpustakaan extends KomponenPerpustakaan {
 
     // FUNCTION AND PARAMETER: jalankan() adalah function tanpa parameter.
     public void jalankan() {
-        System.out.println("Function jalankan() dijalankan tanpa parameter.");
+        Anggota anggota = new Anggota("A001", "Rafli", "08123456789");
+        Buku buku = new Buku("Belajar Java", "Pemrograman", 3);
+        Peminjaman peminjaman = new Peminjaman(
+            anggota,
+            buku,
+            LocalDate.now()
+        );
+
+        System.out.println(
+            "Anggota: " + anggota.getNama()
+            + " | " + anggota.getNomorTelepon()
+            + " | aktif: " + anggota.isAktif()
+        );
+        System.out.println(
+            "Peminjaman: " + peminjaman.getBuku().getJudul()
+            + " pada " + peminjaman.getTanggalPinjam()
+            + " | jatuh tempo: " + peminjaman.getTanggalJatuhTempo()
+        );
+        System.out.println(
+            "Buku: " + buku.getJudul()
+            + " | penulis: " + buku.getPenulis()
+            + " | ISBN: " + buku.getIsbn()
+            + " | kategori: " + buku.getKategori()
+            + " | stok: " + buku.getStok()
+        );
+        buku.pinjam();
+        buku.kembalikan();
+
+        prosesTambahBuku();
     }
 
     // FUNCTION AND PARAMETER: bacaAngka menerima label dan mengembalikan integer.
