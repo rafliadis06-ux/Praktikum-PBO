@@ -1,13 +1,12 @@
-public class KartuKredit extends MetodePembayaran {
+public class Tunai extends MetodePembayaran {
 
-    public KartuKredit(String namaPengguna) {
+    public Tunai(String namaPengguna) {
         super(namaPengguna);
     }
 
     @Override
     public void prosesPembayaran(double jumlah) {
-        System.out.println("Metode: Kartu Kredit");
-        System.out.println("Provider: VISA");
+        System.out.println("Metode: Tunai");
         System.out.println("Jumlah Pembayaran: " + formatJumlah(jumlah));
         System.out.println("Status: Pembayaran berhasil!");
     }

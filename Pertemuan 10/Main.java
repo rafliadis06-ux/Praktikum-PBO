@@ -10,7 +10,7 @@ public class Main {
             new EWallet("Rafli");
 
         MetodePembayaran pembayaran3 =
-            new KartuKredit("Rafli");
+            new Tunai("Rafli");
 
         // Menampilkan transaksi pertama
         System.out.println("================================");
@@ -18,7 +18,7 @@ public class Main {
         System.out.println("================================");
 
         pembayaran1.tampilkanPengguna();
-        pembayaran1.prosesPembayaran(250000);
+        pembayaran1.prosesPembayaran(500000);
 
         System.out.println("--------------------------------");
 
@@ -28,7 +28,7 @@ public class Main {
         System.out.println("--------------------------------");
 
         pembayaran3.tampilkanPengguna();
-        pembayaran3.prosesPembayaran(500000);
+        pembayaran3.prosesPembayaran(350000);
 
         System.out.println("================================");
         System.out.println("   SEMUA TRANSAKSI SELESAI");
