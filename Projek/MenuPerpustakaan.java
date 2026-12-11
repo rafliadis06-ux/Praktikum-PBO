@@ -71,7 +71,7 @@ public class MenuPerpustakaan extends KomponenPerpustakaan {
         System.out.println("1. Daftar Buku");
         System.out.println("2. Cari Buku");
         System.out.println("3. Tambah Buku");
-        System.out.println("4. Daftar Anggota");
+        System.out.println("4. Daftarkan Anggota");
         System.out.println("5. Daftar Anggota Terdaftar");
         System.out.println("6. Pinjam Buku");
         System.out.println("7. Kembalikan Buku");

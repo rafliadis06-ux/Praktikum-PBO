@@ -1,7 +1,5 @@
 package Projek;
 
-import Projek.Main;
-
 /**
  * Titik awal aplikasi perpustakaan.
  */
