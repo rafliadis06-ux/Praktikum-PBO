@@ -12,9 +12,14 @@ public class Main extends KomponenPerpustakaan {
         super();
     }
 
+    @Override
+    public String getDeskripsi() {
+        return "Aplikasi utama " + getNama();
+    }
+
     // FUNCTION AND PARAMETER: main menerima argumen command-line sebagai parameter String[].
     // MEMORY MANAGEMENT: MenuPerpustakaan dan objek pendukungnya dialokasikan di heap.
-    public static void main(String[] args) {
+    public static void main(String[] args) throws ValidasiPerpustakaanException {
 
         MenuPerpustakaan menu = new MenuPerpustakaan();
 

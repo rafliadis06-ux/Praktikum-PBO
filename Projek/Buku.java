@@ -32,12 +32,31 @@ public class Buku extends KomponenPerpustakaan {
     public Buku(String judul, String penulis, String isbn, String kategori, int stok) {
         // Memanggil konstruktor kelas induk.
         super();
+        if (judul == null || judul.trim().isEmpty()) {
+            throw new ValidasiPerpustakaanException("Judul buku tidak boleh kosong!");
+        }
+        if (penulis == null || penulis.trim().isEmpty()) {
+            throw new ValidasiPerpustakaanException("Penulis buku tidak boleh kosong!");
+        }
+        if (stok < 0) {
+            throw new ValidasiPerpustakaanException("Stok buku tidak boleh negatif!");
+        }
         this.judul = judul;
         this.penulis = penulis;
         this.isbn = isbn;
         this.kategori = kategori;
         this.stok = stok;
         this.jumlahDipinjam = 0;
+    }
+
+    @Override
+    public String getDeskripsi() {
+        return "Buku: " + judul + " | Stok: " + stok;
+    }
+
+    @Override
+    public String toString() {
+        return getDeskripsi();
     }
 
     /**

@@ -21,4 +21,11 @@ public abstract class Perpustakaan {
     public String getNama() {
         return nama;
     }
+
+    /**
+     * Dapat dioverride oleh komponen untuk menghasilkan deskripsi yang spesifik.
+     */
+    public String getDeskripsi() {
+        return "Komponen " + nama;
+    }
 }

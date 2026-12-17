@@ -166,6 +166,9 @@ public class PengelolaanPeminjaman extends KomponenPerpustakaan {
 
     // FUNCTION AND PARAMETER: metode daftarAnggota menerima satu objek Anggota sebagai parameter.
     public boolean daftarAnggota(Anggota anggota) {
+        if (anggota == null) {
+            throw new ValidasiPerpustakaanException("Data anggota tidak boleh kosong!");
+        }
         if (cariAnggota(anggota.getId()) != null) {
             return false;
         }
@@ -188,10 +191,16 @@ public class PengelolaanPeminjaman extends KomponenPerpustakaan {
 
     // MEMORY MANAGEMENT: objek Buku yang diterima disimpan sebagai referensi dalam ArrayList.
     public void tambahBuku(Buku buku) {
+        if (buku == null) {
+            throw new ValidasiPerpustakaanException("Objek buku tidak boleh kosong!");
+        }
         daftarBuku.add(buku);
     }
 
     public ArrayList<Buku> cariBuku(String kataKunci) {
+        if (kataKunci == null) {
+            throw new ValidasiPerpustakaanException("Kata kunci tidak boleh kosong!");
+        }
         ArrayList<Buku> hasil = new ArrayList<>();
         String kunci = kataKunci.toLowerCase();
 
@@ -337,6 +346,9 @@ public class PengelolaanPeminjaman extends KomponenPerpustakaan {
     }
 
     public String kembalikanBuku(String idAnggota, int nomor) {
+        if (idAnggota == null || idAnggota.trim().isEmpty()) {
+            throw new ValidasiPerpustakaanException("ID anggota tidak boleh kosong!");
+        }
         Anggota anggota = cariAnggota(idAnggota);
         if (anggota == null) {
             return "Anggota tidak ditemukan!";
@@ -431,5 +443,12 @@ public class PengelolaanPeminjaman extends KomponenPerpustakaan {
         if (!ada) {
             System.out.println("Tidak ada peminjaman aktif.");
         }
+    }
+
+    @Override
+    public String getDeskripsi() {
+        return "Pengelola perpustakaan: "
+            + daftarBuku.size() + " buku, "
+            + daftarAnggota.size() + " anggota";
     }
 }

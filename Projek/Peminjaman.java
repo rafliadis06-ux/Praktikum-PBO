@@ -22,10 +22,26 @@ public class Peminjaman extends KomponenPerpustakaan {
     public Peminjaman(Anggota anggota, Buku buku, LocalDate tanggalPinjam) {
         // Memanggil konstruktor kelas induk.
         super();
+        if (anggota == null) {
+            throw new ValidasiPerpustakaanException("Anggota peminjaman tidak boleh kosong!");
+        }
+        if (buku == null) {
+            throw new ValidasiPerpustakaanException("Buku peminjaman tidak boleh kosong!");
+        }
+        if (tanggalPinjam == null) {
+            throw new ValidasiPerpustakaanException("Tanggal pinjam tidak boleh kosong!");
+        }
         this.anggota = anggota;
         this.buku = buku;
         this.tanggalPinjam = tanggalPinjam;
         this.tanggalJatuhTempo = tanggalPinjam.plusDays(BATAS_PINJAM_HARI);
+    }
+
+    @Override
+    public String getDeskripsi() {
+        return "Peminjaman: " + buku.getJudul()
+            + " oleh " + anggota.getNama()
+            + " | Tempo: " + tanggalJatuhTempo;
     }
 
     // ENCAPSULATION: getter memberikan akses aman terhadap data transaksi.

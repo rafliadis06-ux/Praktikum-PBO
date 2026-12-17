@@ -17,10 +17,26 @@ public class Anggota extends KomponenPerpustakaan {
     public Anggota(String id, String nama, String nomorTelepon) {
         // Memanggil konstruktor kelas induk.
         super();
+        if (id == null || id.trim().isEmpty()) {
+            throw new ValidasiPerpustakaanException("ID anggota tidak boleh kosong!");
+        }
+        if (nama == null || nama.trim().isEmpty()) {
+            throw new ValidasiPerpustakaanException("Nama anggota tidak boleh kosong!");
+        }
         this.id = id;
         this.nama = nama;
         this.nomorTelepon = nomorTelepon;
         this.aktif = true;
+    }
+
+    @Override
+    public String getDeskripsi() {
+        return "Anggota: " + nama + " (" + id + ")";
+    }
+
+    @Override
+    public String toString() {
+        return getDeskripsi();
     }
 
     // ENCAPSULATION: getter untuk mengakses data anggota secara terkontrol.

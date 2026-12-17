@@ -1,6 +1,7 @@
 package Projek;
 
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -83,16 +84,14 @@ public class MenuPerpustakaan extends KomponenPerpustakaan {
     // FUNCTION AND PARAMETER: bacaAngka menerima label sebagai parameter dan mengembalikan integer.
     private int bacaAngka(String label) {
         System.out.print(label + ": ");
-
-        if (!in.hasNextInt()) {
+        try {
+            int nilai = in.nextInt();
             in.nextLine();
-            System.out.println("Input harus berupa angka!");
-            return -1;
+            return nilai;
+        } catch (InputMismatchException e) {
+            in.nextLine();
+            throw new ValidasiPerpustakaanException("Input harus berupa angka!");
         }
-
-        int nilai = in.nextInt();
-        in.nextLine();
-        return nilai;
     }
 
     // MEMORY MANAGEMENT: ArrayList hasil pencarian dialokasikan dan referensinya dikembalikan ke pemanggil.
@@ -120,57 +119,68 @@ public class MenuPerpustakaan extends KomponenPerpustakaan {
 
     // FUNCTION AND PARAMETER: metode proses memanggil pengelolaan dengan parameter yang diambil dari input.
     private void prosesTambahBuku() {
-        System.out.print("Judul: ");
-        String judul = in.nextLine();
-        System.out.print("Penulis: ");
-        String penulis = in.nextLine();
-        System.out.print("ISBN: ");
-        String isbn = in.nextLine();
-        System.out.print("Kategori: ");
-        String kategori = in.nextLine();
+        try {
+            System.out.print("Judul: ");
+            String judul = in.nextLine();
+            System.out.print("Penulis: ");
+            String penulis = in.nextLine();
+            System.out.print("ISBN: ");
+            String isbn = in.nextLine();
+            System.out.print("Kategori: ");
+            String kategori = in.nextLine();
 
-        int stok = bacaAngka("Stok");
-        if (stok < 0) {
-            System.out.println("Stok tidak boleh negatif!");
-            return;
+            int stok = bacaAngka("Stok");
+            pengelolaan.tambahBuku(
+                new Buku(judul, penulis, isbn, kategori, stok)
+            );
+            System.out.println("Buku berhasil ditambahkan.");
+        } catch (ValidasiPerpustakaanException e) {
+            System.out.println("Error: " + e.getMessage());
         }
-
-        pengelolaan.tambahBuku(
-            new Buku(judul, penulis, isbn, kategori, stok)
-        );
-        System.out.println("Buku berhasil ditambahkan.");
     }
 
     private void prosesDaftarAnggota() {
-        System.out.print("ID anggota: ");
-        String id = in.nextLine();
-        System.out.print("Nama: ");
-        String nama = in.nextLine();
-        System.out.print("Nomor telepon: ");
-        String telepon = in.nextLine();
+        try {
+            System.out.print("ID anggota: ");
+            String id = in.nextLine();
+            System.out.print("Nama: ");
+            String nama = in.nextLine();
+            System.out.print("Nomor telepon: ");
+            String telepon = in.nextLine();
 
-        if (pengelolaan.daftarAnggota(
-                new Anggota(id, nama, telepon))) {
-            System.out.println("Anggota berhasil didaftarkan.");
-        } else {
-            System.out.println("ID anggota sudah terdaftar.");
+            if (pengelolaan.daftarAnggota(
+                    new Anggota(id, nama, telepon))) {
+                System.out.println("Anggota berhasil didaftarkan.");
+            } else {
+                System.out.println("ID anggota sudah terdaftar.");
+            }
+        } catch (ValidasiPerpustakaanException e) {
+            System.out.println("Error: " + e.getMessage());
         }
     }
 
     private void prosesPinjam() {
-        System.out.print("ID anggota: ");
-        String id = in.nextLine();
-        pengelolaan.tampilBuku();
-        int nomor = bacaAngka("Nomor buku");
-        System.out.println(pengelolaan.pinjamBuku(id, nomor));
+        try {
+            System.out.print("ID anggota: ");
+            String id = in.nextLine();
+            pengelolaan.tampilBuku();
+            int nomor = bacaAngka("Nomor buku");
+            System.out.println(pengelolaan.pinjamBuku(id, nomor));
+        } catch (ValidasiPerpustakaanException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     private void prosesKembali() {
-        System.out.print("ID anggota: ");
-        String id = in.nextLine();
-        pengelolaan.tampilBuku();
-        int nomor = bacaAngka("Nomor buku");
-        System.out.println(pengelolaan.kembalikanBuku(id, nomor));
+        try {
+            System.out.print("ID anggota: ");
+            String id = in.nextLine();
+            pengelolaan.tampilBuku();
+            int nomor = bacaAngka("Nomor buku");
+            System.out.println(pengelolaan.kembalikanBuku(id, nomor));
+        } catch (ValidasiPerpustakaanException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     private void prosesRiwayat() {
@@ -181,5 +191,10 @@ public class MenuPerpustakaan extends KomponenPerpustakaan {
 
     public void tutup() {
         in.close();
+    }
+
+    @Override
+    public String getDeskripsi() {
+        return "Menu interaktif " + getNama();
     }
 }
